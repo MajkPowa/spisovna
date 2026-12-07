@@ -125,6 +125,11 @@
       await checkHash(html, data.report.sha);
       if (serial !== generation) return;
       session = data;
+      if (location.hash === "#stavby") {
+        frame.addEventListener("load", () => {
+          if (session === data) frame.contentWindow.postMessage({channel: "case-view-navigation", view: "works"}, "*");
+        }, {once: true});
+      }
       frame.srcdoc = decoder.decode(html);
       document.body.dataset.state = "unlocked";
       downloadStatus.textContent = "";
