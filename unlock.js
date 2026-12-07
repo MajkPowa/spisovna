@@ -125,7 +125,7 @@
       await checkHash(html, data.report.sha);
       if (serial !== generation) return;
       session = data;
-      const requestedView = {"#stavby":"works","#platby":"accounts"}[location.hash];
+      const requestedView = {"#stavby":"works","#platby":"accounts","#prehled":"home","#rozpracovane":"ongoing","#lhuta":"six","#dotacni-zalohy":"exact","#revize-13":"thirteen"}[location.hash];
       if (requestedView) {
         frame.addEventListener("load", () => {
           if (session === data) frame.contentWindow.postMessage({channel: "case-view-navigation", view: requestedView}, "*");
