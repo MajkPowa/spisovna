@@ -17,6 +17,16 @@
   let request = null;
   let session = null;
   let downloading = false;
+  const views = new Map([
+    ["#stavby","works"], ["#platby","accounts"], ["#prehled","home"], ["#rozpracovane","ongoing"],
+    ["#lhuta","six"], ["#dotacni-zalohy","exact"], ["#revize-13","thirteen"],
+    ...["#faktury-zakazek", "#stavebni-faktury-neprirazene", "#faktury-neprirazene",
+        "#klienti-bez-faktury", "#doklady-stavebni-prace"].map(hash => [hash, hash])
+  ]);
+  function applyRequestedView() {
+    const view = views.get(location.hash);
+    if (session && view) frame.contentWindow.postMessage({channel:"case-view-navigation", view}, "*");
+  }
 
   function showPassword(show) {
     password.type = show ? "text" : "password";
@@ -125,12 +135,9 @@
       await checkHash(html, data.report.sha);
       if (serial !== generation) return;
       session = data;
-      const requestedView = {"#stavby":"works","#platby":"accounts","#prehled":"home","#rozpracovane":"ongoing","#lhuta":"six","#dotacni-zalohy":"exact","#revize-13":"thirteen"}[location.hash];
-      if (requestedView) {
-        frame.addEventListener("load", () => {
-          if (session === data) frame.contentWindow.postMessage({channel: "case-view-navigation", view: requestedView}, "*");
-        }, {once: true});
-      }
+      frame.addEventListener("load", () => {
+        if (session === data) applyRequestedView();
+      }, {once:true});
       frame.srcdoc = decoder.decode(html);
       document.body.dataset.state = "unlocked";
       downloadStatus.textContent = "";
@@ -238,6 +245,7 @@
     }
   });
   window.addEventListener("pagehide", () => lock(false));
+  window.addEventListener("hashchange", applyRequestedView);
   if (!globalThis.crypto?.subtle || !globalThis.DecompressionStream) {
     loginStatus.textContent = "Otevřete tuto stránku v aktuálním prohlížeči přes zabezpečené připojení.";
   } else {
