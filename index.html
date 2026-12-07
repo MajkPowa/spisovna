@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fSK4KA2UzjksZfw9z1WFbxnWSExe9PPocmITAsH+eTg=' 'sha256-Ng9y/eEwfDy7/mQlCBO37WBsQMRulJ9u+I7k7TXkAsg='; style-src 'self' 'unsafe-inline'; frame-src 'self' about:; connect-src 'self'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f4ee">
+  <title>Spisovna</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./entry.css">
+  <script defer src="./unlock.js"></script>
+</head>
+<body data-state="locked">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="wordmark"><span class="archive-mark" aria-hidden="true"><i></i><i></i><i></i></span>Spisovna</div>
+      <span class="closed-status locked-only"><span class="lock-mark" aria-hidden="true"></span>Uzamčeno</span>
+      <div class="workspace-actions unlocked-only">
+        <button id="download-archive" class="quiet-action" type="button">Stáhnout přílohy</button>
+        <button id="lock" class="lock-action" type="button"><span class="lock-mark" aria-hidden="true"></span>Uzamknout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry locked-only">
+    <section class="entry-inner" aria-labelledby="entry-heading">
+      <div class="introduction">
+        <h1 id="entry-heading">Přístup ke&nbsp;spisu</h1>
+        <p>Dokumenty otevřete heslem, které jste ke&nbsp;spisu obdrželi.</p>
+      </div>
+      <div class="paper-folder">
+        <div class="folder-tab" aria-hidden="true"></div>
+        <form id="login-form" method="dialog" autocomplete="off">
+          <fieldset id="login-fields" disabled aria-labelledby="password-label">
+            <label id="password-label" for="password">Přístupové heslo</label>
+            <div class="password-control">
+              <input id="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required aria-describedby="login-status">
+              <button id="toggle-password" class="show-password" type="button" aria-controls="password" aria-label="Zobrazit heslo" aria-pressed="false">Zobrazit</button>
+            </div>
+            <button id="unlock" class="unlock-action" type="submit"><span>Odemknout spis</span><span class="arrow" aria-hidden="true"></span></button>
+          </fieldset>
+          <p id="login-status" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="feedback no-script-note">Pro otevření spisu povolte v&nbsp;prohlížeči JavaScript.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="privacy-note locked-only">Zadané heslo zůstává ve&nbsp;vašem prohlížeči.</footer>
+  <main class="workspace unlocked-only" aria-label="Odemčená spisovna">
+    <p id="download-status" class="download-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+    <iframe id="report-frame" title="Obsah odemčeného spisu" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals"></iframe>
+  </main>
+</body>
+</html>
