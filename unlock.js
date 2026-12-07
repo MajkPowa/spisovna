@@ -179,7 +179,7 @@
     if (plain.byteLength !== file.size) throw new Error("File length mismatch");
     await checkHash(plain, file.sha);
     const pdf = /\.pdf$/i.test(file.name) && plain.byteLength >= 5
-      && decoder.decode(new Uint8Array(plain, 0, 5)) === "%PDF-";
+      && String.fromCharCode(...new Uint8Array(plain, 0, 5)) === "%PDF-";
     return new Blob([plain], {type: pdf ? "application/pdf" : "application/octet-stream"});
   }
   function save(blob, name) {
