@@ -125,9 +125,10 @@
       await checkHash(html, data.report.sha);
       if (serial !== generation) return;
       session = data;
-      if (location.hash === "#stavby") {
+      const requestedView = {"#stavby":"works","#platby":"accounts"}[location.hash];
+      if (requestedView) {
         frame.addEventListener("load", () => {
-          if (session === data) frame.contentWindow.postMessage({channel: "case-view-navigation", view: "works"}, "*");
+          if (session === data) frame.contentWindow.postMessage({channel: "case-view-navigation", view: requestedView}, "*");
         }, {once: true});
       }
       frame.srcdoc = decoder.decode(html);
@@ -177,7 +178,9 @@
     else throw new Error("Unknown compression");
     if (plain.byteLength !== file.size) throw new Error("File length mismatch");
     await checkHash(plain, file.sha);
-    return new Blob([plain], {type: "application/octet-stream"});
+    const pdf = /\.pdf$/i.test(file.name) && plain.byteLength >= 5
+      && decoder.decode(new Uint8Array(plain, 0, 5)) === "%PDF-";
+    return new Blob([plain], {type: pdf ? "application/pdf" : "application/octet-stream"});
   }
   function save(blob, name) {
     const url = URL.createObjectURL(blob);
