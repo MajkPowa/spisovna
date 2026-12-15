@@ -448,7 +448,7 @@
   const views = new Map([
     ["#stavby","works"], ["#platby","accounts"], ["#prehled","home"], ["#rozpracovane","ongoing"],
     ["#lhuta","six"], ["#dotacni-zalohy","exact"], ["#revize-13","thirteen"],
-    ...["#pohledavky", "#odstoupeni", "#vratky-provizi", "#vyber", "#klienti",
+    ...["#vymahani", "#pohledavky", "#odstoupeni", "#vratky-provizi", "#vyber", "#klienti",
         "#faktury-zakazek", "#stavebni-faktury-neprirazene", "#faktury-neprirazene",
         "#klienti-bez-faktury", "#doklady-stavebni-prace"].map(hash => [hash, hash])
   ]);
